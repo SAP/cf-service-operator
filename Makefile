@@ -199,6 +199,7 @@ setup-envtest: $(LOCALBIN) ## Install setup-envtest
 envtest: setup-envtest ## Install envtest binaries
 	@K8S_VERSION=$$(go list -m -f '1{{slice .Version 2}}' k8s.io/api) && \
 	ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use "<=$$K8S_VERSION!" --bin-dir $(LOCALBIN) -p path) && \
+	echo "Using envtest Kubernetes version: $$(basename $$ENVTESTDIR)" && \
 	chmod -R u+w $$ENVTESTDIR && \
 	rm -f $(LOCALBIN)/k8s/current && \
 	ln -s $$ENVTESTDIR $(LOCALBIN)/k8s/current
