@@ -1,8 +1,6 @@
 
 # Image URL to use all building/pushing image targets
 IMG ?= controller:latest
-# ENVTEST_K8S_VERSION refers to the version of kubebuilder assets to be downloaded by envtest binary.
-ENVTEST_K8S_VERSION = 1.25.0
 
 # Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)
 ifeq (,$(shell go env GOBIN))
@@ -199,7 +197,8 @@ setup-envtest: $(LOCALBIN) ## Install setup-envtest
 
 .PHONY: envtest
 envtest: setup-envtest ## Install envtest binaries
-	@ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use $(ENVTEST_K8S_VERSION) --bin-dir $(LOCALBIN) -p path) && \
+	@K8S_VERSION=$$(go list -m -f '1{{slice .Version 2}}' k8s.io/api) && \
+	ENVTESTDIR=$$($(LOCALBIN)/setup-envtest use "<=$$K8S_VERSION!" --bin-dir $(LOCALBIN) -p path) && \
 	chmod -R u+w $$ENVTESTDIR && \
 	rm -f $(LOCALBIN)/k8s/current && \
 	ln -s $$ENVTESTDIR $(LOCALBIN)/k8s/current
