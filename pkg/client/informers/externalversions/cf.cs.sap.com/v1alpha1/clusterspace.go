@@ -8,25 +8,54 @@ SPDX-License-Identifier: Apache-2.0
 package v1alpha1
 
 import (
-	"context"
+	context "context"
 	time "time"
 
-	cfcssapcomv1alpha1 "github.com/sap/cf-service-operator/api/v1alpha1"
+	apiscfcssapcomv1alpha1 "github.com/sap/cf-service-operator/api/v1alpha1"
 	versioned "github.com/sap/cf-service-operator/pkg/client/clientset/versioned"
 	internalinterfaces "github.com/sap/cf-service-operator/pkg/client/informers/externalversions/internalinterfaces"
-	v1alpha1 "github.com/sap/cf-service-operator/pkg/client/listers/cf.cs.sap.com/v1alpha1"
+	cfcssapcomv1alpha1 "github.com/sap/cf-service-operator/pkg/client/listers/cf.cs.sap.com/v1alpha1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	runtime "k8s.io/apimachinery/pkg/runtime"
+	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	watch "k8s.io/apimachinery/pkg/watch"
 	cache "k8s.io/client-go/tools/cache"
 )
 
 // ClusterSpaceInformer provides access to a shared informer and lister for
-// ClusterSpaces.
+// ClusterSpaces. Prefer using the type-safe variant (see [TypedClusterSpaceInformer]).
 type ClusterSpaceInformer interface {
 	Informer() cache.SharedIndexInformer
-	Lister() v1alpha1.ClusterSpaceLister
+	Lister() cfcssapcomv1alpha1.ClusterSpaceLister
 }
+
+// TypedClusterSpaceInformer provides access to a shared informer and lister for
+// ClusterSpaces, including the type-safe TypedInformer variant.
+// It is a superset of ClusterSpaceInformer.
+type TypedClusterSpaceInformer interface {
+	Informer() cache.SharedIndexInformer
+	TypedInformer() ClusterSpaceIndexInformer
+	Lister() cfcssapcomv1alpha1.ClusterSpaceLister
+}
+
+// ClusterSpaceIndexInformer is a wrapper around the underlying [cache.SharedIndexInformer]
+// with type-safe variants of several methods.
+type ClusterSpaceIndexInformer cache.TypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ClusterSpace]
+
+// ClusterSpaceHandlerFuncs is a specialization of [cache.TypedResourceEventHandlerFuncs] for ClusterSpace.
+type ClusterSpaceHandlerFuncs = cache.TypedResourceEventHandlerFuncs[*apiscfcssapcomv1alpha1.ClusterSpace]
+
+// ClusterSpaceDetailedHandlerFuncs is a specialization of [cache.TypedResourceEventHandlerDetailedFuncs] for ClusterSpace.
+type ClusterSpaceDetailedHandlerFuncs = cache.TypedResourceEventHandlerDetailedFuncs[*apiscfcssapcomv1alpha1.ClusterSpace]
+
+// ClusterSpaceFilteringHandler is a specialization of [cache.TypedFilteringResourceEventHandler] for ClusterSpace.
+type ClusterSpaceFilteringHandler = cache.TypedFilteringResourceEventHandler[*apiscfcssapcomv1alpha1.ClusterSpace]
+
+// ClusterSpaceIndexers is a specialization of [cache.TypedIndexers] for ClusterSpace.
+type ClusterSpaceIndexers = cache.TypedIndexers[*apiscfcssapcomv1alpha1.ClusterSpace]
+
+// DeletedClusterSpace is a specialization of [cache.DeletedObject] for ClusterSpace.
+type DeletedClusterSpace = cache.DeletedObject[*apiscfcssapcomv1alpha1.ClusterSpace]
 
 type clusterSpaceInformer struct {
 	factory          internalinterfaces.SharedInformerFactory
@@ -36,43 +65,132 @@ type clusterSpaceInformer struct {
 // NewClusterSpaceInformer constructs a new informer for ClusterSpace type.
 // Always prefer using an informer factory to get a shared informer instead of getting an independent
 // one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedClusterSpaceInformer]).
 func NewClusterSpaceInformer(client versioned.Interface, resyncPeriod time.Duration, indexers cache.Indexers) cache.SharedIndexInformer {
-	return NewFilteredClusterSpaceInformer(client, resyncPeriod, indexers, nil)
+	return NewClusterSpaceInformerWithOptions(client, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: indexers})
+}
+
+// NewTypedClusterSpaceInformer constructs a new informer for ClusterSpace type.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedClusterSpaceInformer(client versioned.Interface, resyncPeriod time.Duration, indexers ClusterSpaceIndexers) ClusterSpaceIndexInformer {
+	return NewTypedClusterSpaceInformerWithOptions(client, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.TypedIndexersToIndexers(indexers)})
 }
 
 // NewFilteredClusterSpaceInformer constructs a new informer for ClusterSpace type.
 // Always prefer using an informer factory to get a shared informer instead of getting an independent
 // one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedFilteredClusterSpaceInformer]).
 func NewFilteredClusterSpaceInformer(client versioned.Interface, resyncPeriod time.Duration, indexers cache.Indexers, tweakListOptions internalinterfaces.TweakListOptionsFunc) cache.SharedIndexInformer {
-	return cache.NewSharedIndexInformer(
-		&cache.ListWatch{
-			ListFunc: func(options v1.ListOptions) (runtime.Object, error) {
+	return NewTypedClusterSpaceInformerWithOptions(client, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: indexers, TweakListOptions: tweakListOptions})
+}
+
+// NewTypedFilteredClusterSpaceInformer constructs a new informer for ClusterSpace type.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedFilteredClusterSpaceInformer(client versioned.Interface, resyncPeriod time.Duration, indexers ClusterSpaceIndexers, tweakListOptions internalinterfaces.TweakListOptionsFunc) ClusterSpaceIndexInformer {
+	return NewTypedClusterSpaceInformerWithOptions(client, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.TypedIndexersToIndexers(indexers), TweakListOptions: tweakListOptions})
+}
+
+// NewClusterSpaceInformerWithOptions constructs a new informer for ClusterSpace type with additional options.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedClusterSpaceInformerWithOptions]).
+func NewClusterSpaceInformerWithOptions(client versioned.Interface, options internalinterfaces.InformerOptions) cache.SharedIndexInformer {
+	return NewTypedClusterSpaceInformerWithOptions(client, options)
+}
+
+// NewTypedClusterSpaceInformerWithOptions constructs a new informer for ClusterSpace type with additional options.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedClusterSpaceInformerWithOptions(client versioned.Interface, options internalinterfaces.InformerOptions) ClusterSpaceIndexInformer {
+	gvr := schema.GroupVersionResource{Group: "cf.cs.sap.com", Version: "v1alpha1", Resource: "clusterspaces"}
+	identifier := options.InformerName.WithResource(gvr)
+	tweakListOptions := options.TweakListOptions
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ClusterSpace](cache.NewSharedIndexInformerWithOptions(
+		cache.ToListWatcherWithWatchListSemantics(&cache.ListWatch{
+			ListFunc: func(opts v1.ListOptions) (runtime.Object, error) {
 				if tweakListOptions != nil {
-					tweakListOptions(&options)
+					tweakListOptions(&opts)
 				}
-				return client.CfV1alpha1().ClusterSpaces().List(context.TODO(), options)
+				return client.CfV1alpha1().ClusterSpaces().List(context.Background(), opts)
 			},
-			WatchFunc: func(options v1.ListOptions) (watch.Interface, error) {
+			WatchFunc: func(opts v1.ListOptions) (watch.Interface, error) {
 				if tweakListOptions != nil {
-					tweakListOptions(&options)
+					tweakListOptions(&opts)
 				}
-				return client.CfV1alpha1().ClusterSpaces().Watch(context.TODO(), options)
+				return client.CfV1alpha1().ClusterSpaces().Watch(context.Background(), opts)
 			},
+			ListWithContextFunc: func(ctx context.Context, opts v1.ListOptions) (runtime.Object, error) {
+				if tweakListOptions != nil {
+					tweakListOptions(&opts)
+				}
+				return client.CfV1alpha1().ClusterSpaces().List(ctx, opts)
+			},
+			WatchFuncWithContext: func(ctx context.Context, opts v1.ListOptions) (watch.Interface, error) {
+				if tweakListOptions != nil {
+					tweakListOptions(&opts)
+				}
+				return client.CfV1alpha1().ClusterSpaces().Watch(ctx, opts)
+			},
+		}, client),
+		&apiscfcssapcomv1alpha1.ClusterSpace{},
+		cache.SharedIndexInformerOptions{
+			ResyncPeriod: options.ResyncPeriod,
+			Indexers:     options.Indexers,
+			Identifier:   identifier,
 		},
-		&cfcssapcomv1alpha1.ClusterSpace{},
-		resyncPeriod,
-		indexers,
-	)
+	))
 }
 
 func (f *clusterSpaceInformer) defaultInformer(client versioned.Interface, resyncPeriod time.Duration) cache.SharedIndexInformer {
-	return NewFilteredClusterSpaceInformer(client, resyncPeriod, cache.Indexers{cache.NamespaceIndex: cache.MetaNamespaceIndexFunc}, f.tweakListOptions)
+	return NewTypedClusterSpaceInformerWithOptions(client, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.Indexers{cache.NamespaceIndex: cache.MetaNamespaceIndexFunc}, InformerName: f.factory.InformerName(), TweakListOptions: f.tweakListOptions})
 }
 
 func (f *clusterSpaceInformer) Informer() cache.SharedIndexInformer {
-	return f.factory.InformerFor(&cfcssapcomv1alpha1.ClusterSpace{}, f.defaultInformer)
+	return f.TypedInformer()
 }
 
-func (f *clusterSpaceInformer) Lister() v1alpha1.ClusterSpaceLister {
-	return v1alpha1.NewClusterSpaceLister(f.Informer().GetIndexer())
+func (f *clusterSpaceInformer) TypedInformer() ClusterSpaceIndexInformer {
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ClusterSpace](f.factory.InformerFor(&apiscfcssapcomv1alpha1.ClusterSpace{}, f.defaultInformer))
+}
+
+func (f *clusterSpaceInformer) Lister() cfcssapcomv1alpha1.ClusterSpaceLister {
+	return cfcssapcomv1alpha1.NewClusterSpaceLister(f.Informer().GetIndexer())
+}
+
+// ToTypedClusterSpaceInformer converts an untyped informer into a TypedClusterSpaceInformer.
+//
+// WARNING: this conversion is only safe if the informer handles objects of type
+// *ClusterSpace. If that is not the case, calling type-safe methods of the returned
+// TypedClusterSpaceInformer leads to runtime panics. A safer alternative is to pass
+// around a TypedClusterSpaceInformer instances that was obtained from a
+// SharedInformerFactory.
+func ToTypedClusterSpaceInformer(informer ClusterSpaceInformer) TypedClusterSpaceInformer {
+	if informer, ok := informer.(TypedClusterSpaceInformer); ok {
+		return informer
+	}
+	return &clusterSpaceTypedInformerAdapter{informer}
+}
+
+type clusterSpaceTypedInformerAdapter struct {
+	ClusterSpaceInformer
+}
+
+func (a *clusterSpaceTypedInformerAdapter) TypedInformer() ClusterSpaceIndexInformer {
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ClusterSpace](a.Informer())
+}
+
+// ToClusterSpaceIndexInformer converts an untyped informer into a ClusterSpaceIndexInformer.
+//
+// WARNING: this conversion is only safe if the informer handles objects of type
+// *ClusterSpace. If that is not the case, calling type-safe methods of the returned
+// ClusterSpaceIndexInformer leads to runtime panics. A safer alternative is to pass
+// around a ClusterSpaceIndexInformer instances that was obtained from a
+// SharedInformerFactory.
+func ToClusterSpaceIndexInformer(informer cache.SharedIndexInformer) ClusterSpaceIndexInformer {
+	if informer, ok := informer.(ClusterSpaceIndexInformer); ok {
+		return informer
+	}
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ClusterSpace](informer)
 }

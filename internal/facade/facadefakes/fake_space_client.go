@@ -15,15 +15,8 @@ import (
 type FakeSpaceClient struct {
 	CreateBindingStub        func(context.Context, string, string, map[string]interface{}, string, int64) error
 	createBindingMutex       sync.RWMutex
-	createBindingArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 map[string]interface{}
-		arg5 string
-		arg6 int64
-	}
-	createBindingReturns struct {
+	createBindingArgsForCall []FakeSpaceClientCreateBindingArgs
+	createBindingReturns     struct {
 		result1 error
 	}
 	createBindingReturnsOnCall map[int]struct {
@@ -31,16 +24,8 @@ type FakeSpaceClient struct {
 	}
 	CreateInstanceStub        func(context.Context, string, string, map[string]interface{}, []string, string, int64) error
 	createInstanceMutex       sync.RWMutex
-	createInstanceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 map[string]interface{}
-		arg5 []string
-		arg6 string
-		arg7 int64
-	}
-	createInstanceReturns struct {
+	createInstanceArgsForCall []FakeSpaceClientCreateInstanceArgs
+	createInstanceReturns     struct {
 		result1 error
 	}
 	createInstanceReturnsOnCall map[int]struct {
@@ -48,11 +33,8 @@ type FakeSpaceClient struct {
 	}
 	DeleteBindingStub        func(context.Context, string) error
 	deleteBindingMutex       sync.RWMutex
-	deleteBindingArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-	}
-	deleteBindingReturns struct {
+	deleteBindingArgsForCall []FakeSpaceClientDeleteBindingArgs
+	deleteBindingReturns     struct {
 		result1 error
 	}
 	deleteBindingReturnsOnCall map[int]struct {
@@ -60,11 +42,8 @@ type FakeSpaceClient struct {
 	}
 	DeleteInstanceStub        func(context.Context, string) error
 	deleteInstanceMutex       sync.RWMutex
-	deleteInstanceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-	}
-	deleteInstanceReturns struct {
+	deleteInstanceArgsForCall []FakeSpaceClientDeleteInstanceArgs
+	deleteInstanceReturns     struct {
 		result1 error
 	}
 	deleteInstanceReturnsOnCall map[int]struct {
@@ -72,13 +51,8 @@ type FakeSpaceClient struct {
 	}
 	FindServicePlanStub        func(context.Context, string, string, string) (string, error)
 	findServicePlanMutex       sync.RWMutex
-	findServicePlanArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 string
-	}
-	findServicePlanReturns struct {
+	findServicePlanArgsForCall []FakeSpaceClientFindServicePlanArgs
+	findServicePlanReturns     struct {
 		result1 string
 		result2 error
 	}
@@ -88,11 +62,8 @@ type FakeSpaceClient struct {
 	}
 	GetBindingStub        func(context.Context, map[string]string) (*facade.Binding, error)
 	getBindingMutex       sync.RWMutex
-	getBindingArgsForCall []struct {
-		arg1 context.Context
-		arg2 map[string]string
-	}
-	getBindingReturns struct {
+	getBindingArgsForCall []FakeSpaceClientGetBindingArgs
+	getBindingReturns     struct {
 		result1 *facade.Binding
 		result2 error
 	}
@@ -102,11 +73,8 @@ type FakeSpaceClient struct {
 	}
 	GetInstanceStub        func(context.Context, map[string]string) (*facade.Instance, error)
 	getInstanceMutex       sync.RWMutex
-	getInstanceArgsForCall []struct {
-		arg1 context.Context
-		arg2 map[string]string
-	}
-	getInstanceReturns struct {
+	getInstanceArgsForCall []FakeSpaceClientGetInstanceArgs
+	getInstanceReturns     struct {
 		result1 *facade.Instance
 		result2 error
 	}
@@ -116,13 +84,8 @@ type FakeSpaceClient struct {
 	}
 	UpdateBindingStub        func(context.Context, string, int64, map[string]interface{}) error
 	updateBindingMutex       sync.RWMutex
-	updateBindingArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 int64
-		arg4 map[string]interface{}
-	}
-	updateBindingReturns struct {
+	updateBindingArgsForCall []FakeSpaceClientUpdateBindingArgs
+	updateBindingReturns     struct {
 		result1 error
 	}
 	updateBindingReturnsOnCall map[int]struct {
@@ -130,36 +93,94 @@ type FakeSpaceClient struct {
 	}
 	UpdateInstanceStub        func(context.Context, string, string, string, map[string]interface{}, []string, int64) error
 	updateInstanceMutex       sync.RWMutex
-	updateInstanceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 string
-		arg5 map[string]interface{}
-		arg6 []string
-		arg7 int64
-	}
-	updateInstanceReturns struct {
+	updateInstanceArgsForCall []FakeSpaceClientUpdateInstanceArgs
+	updateInstanceReturns     struct {
 		result1 error
 	}
 	updateInstanceReturnsOnCall map[int]struct {
 		result1 error
 	}
 	invocations      map[string][][]interface{}
+	callOrder        []string
 	invocationsMutex sync.RWMutex
+}
+
+// FakeSpaceClientCreateBindingArgs holds the arguments of one call to CreateBinding.
+type FakeSpaceClientCreateBindingArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 map[string]interface{}
+	Arg5 string
+	Arg6 int64
+}
+
+// FakeSpaceClientCreateInstanceArgs holds the arguments of one call to CreateInstance.
+type FakeSpaceClientCreateInstanceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 map[string]interface{}
+	Arg5 []string
+	Arg6 string
+	Arg7 int64
+}
+
+// FakeSpaceClientDeleteBindingArgs holds the arguments of one call to DeleteBinding.
+type FakeSpaceClientDeleteBindingArgs struct {
+	Arg1 context.Context
+	Arg2 string
+}
+
+// FakeSpaceClientDeleteInstanceArgs holds the arguments of one call to DeleteInstance.
+type FakeSpaceClientDeleteInstanceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+}
+
+// FakeSpaceClientFindServicePlanArgs holds the arguments of one call to FindServicePlan.
+type FakeSpaceClientFindServicePlanArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 string
+}
+
+// FakeSpaceClientGetBindingArgs holds the arguments of one call to GetBinding.
+type FakeSpaceClientGetBindingArgs struct {
+	Arg1 context.Context
+	Arg2 map[string]string
+}
+
+// FakeSpaceClientGetInstanceArgs holds the arguments of one call to GetInstance.
+type FakeSpaceClientGetInstanceArgs struct {
+	Arg1 context.Context
+	Arg2 map[string]string
+}
+
+// FakeSpaceClientUpdateBindingArgs holds the arguments of one call to UpdateBinding.
+type FakeSpaceClientUpdateBindingArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 int64
+	Arg4 map[string]interface{}
+}
+
+// FakeSpaceClientUpdateInstanceArgs holds the arguments of one call to UpdateInstance.
+type FakeSpaceClientUpdateInstanceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 string
+	Arg5 map[string]interface{}
+	Arg6 []string
+	Arg7 int64
 }
 
 func (fake *FakeSpaceClient) CreateBinding(arg1 context.Context, arg2 string, arg3 string, arg4 map[string]interface{}, arg5 string, arg6 int64) error {
 	fake.createBindingMutex.Lock()
 	ret, specificReturn := fake.createBindingReturnsOnCall[len(fake.createBindingArgsForCall)]
-	fake.createBindingArgsForCall = append(fake.createBindingArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 map[string]interface{}
-		arg5 string
-		arg6 int64
-	}{arg1, arg2, arg3, arg4, arg5, arg6})
+	fake.createBindingArgsForCall = append(fake.createBindingArgsForCall, FakeSpaceClientCreateBindingArgs{arg1, arg2, arg3, arg4, arg5, arg6})
 	stub := fake.CreateBindingStub
 	fakeReturns := fake.createBindingReturns
 	fake.recordInvocation("CreateBinding", []interface{}{arg1, arg2, arg3, arg4, arg5, arg6})
@@ -189,7 +210,15 @@ func (fake *FakeSpaceClient) CreateBindingArgsForCall(i int) (context.Context, s
 	fake.createBindingMutex.RLock()
 	defer fake.createBindingMutex.RUnlock()
 	argsForCall := fake.createBindingArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4, argsForCall.arg5, argsForCall.arg6
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4, argsForCall.Arg5, argsForCall.Arg6
+}
+
+func (fake *FakeSpaceClient) CreateBindingArgs() []FakeSpaceClientCreateBindingArgs {
+	fake.createBindingMutex.RLock()
+	defer fake.createBindingMutex.RUnlock()
+	args := make([]FakeSpaceClientCreateBindingArgs, len(fake.createBindingArgsForCall))
+	copy(args, fake.createBindingArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) CreateBindingReturns(result1 error) {
@@ -223,15 +252,7 @@ func (fake *FakeSpaceClient) CreateInstance(arg1 context.Context, arg2 string, a
 	}
 	fake.createInstanceMutex.Lock()
 	ret, specificReturn := fake.createInstanceReturnsOnCall[len(fake.createInstanceArgsForCall)]
-	fake.createInstanceArgsForCall = append(fake.createInstanceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 map[string]interface{}
-		arg5 []string
-		arg6 string
-		arg7 int64
-	}{arg1, arg2, arg3, arg4, arg5Copy, arg6, arg7})
+	fake.createInstanceArgsForCall = append(fake.createInstanceArgsForCall, FakeSpaceClientCreateInstanceArgs{arg1, arg2, arg3, arg4, arg5Copy, arg6, arg7})
 	stub := fake.CreateInstanceStub
 	fakeReturns := fake.createInstanceReturns
 	fake.recordInvocation("CreateInstance", []interface{}{arg1, arg2, arg3, arg4, arg5Copy, arg6, arg7})
@@ -261,7 +282,15 @@ func (fake *FakeSpaceClient) CreateInstanceArgsForCall(i int) (context.Context, 
 	fake.createInstanceMutex.RLock()
 	defer fake.createInstanceMutex.RUnlock()
 	argsForCall := fake.createInstanceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4, argsForCall.arg5, argsForCall.arg6, argsForCall.arg7
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4, argsForCall.Arg5, argsForCall.Arg6, argsForCall.Arg7
+}
+
+func (fake *FakeSpaceClient) CreateInstanceArgs() []FakeSpaceClientCreateInstanceArgs {
+	fake.createInstanceMutex.RLock()
+	defer fake.createInstanceMutex.RUnlock()
+	args := make([]FakeSpaceClientCreateInstanceArgs, len(fake.createInstanceArgsForCall))
+	copy(args, fake.createInstanceArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) CreateInstanceReturns(result1 error) {
@@ -290,10 +319,7 @@ func (fake *FakeSpaceClient) CreateInstanceReturnsOnCall(i int, result1 error) {
 func (fake *FakeSpaceClient) DeleteBinding(arg1 context.Context, arg2 string) error {
 	fake.deleteBindingMutex.Lock()
 	ret, specificReturn := fake.deleteBindingReturnsOnCall[len(fake.deleteBindingArgsForCall)]
-	fake.deleteBindingArgsForCall = append(fake.deleteBindingArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-	}{arg1, arg2})
+	fake.deleteBindingArgsForCall = append(fake.deleteBindingArgsForCall, FakeSpaceClientDeleteBindingArgs{arg1, arg2})
 	stub := fake.DeleteBindingStub
 	fakeReturns := fake.deleteBindingReturns
 	fake.recordInvocation("DeleteBinding", []interface{}{arg1, arg2})
@@ -323,7 +349,15 @@ func (fake *FakeSpaceClient) DeleteBindingArgsForCall(i int) (context.Context, s
 	fake.deleteBindingMutex.RLock()
 	defer fake.deleteBindingMutex.RUnlock()
 	argsForCall := fake.deleteBindingArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeSpaceClient) DeleteBindingArgs() []FakeSpaceClientDeleteBindingArgs {
+	fake.deleteBindingMutex.RLock()
+	defer fake.deleteBindingMutex.RUnlock()
+	args := make([]FakeSpaceClientDeleteBindingArgs, len(fake.deleteBindingArgsForCall))
+	copy(args, fake.deleteBindingArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) DeleteBindingReturns(result1 error) {
@@ -352,10 +386,7 @@ func (fake *FakeSpaceClient) DeleteBindingReturnsOnCall(i int, result1 error) {
 func (fake *FakeSpaceClient) DeleteInstance(arg1 context.Context, arg2 string) error {
 	fake.deleteInstanceMutex.Lock()
 	ret, specificReturn := fake.deleteInstanceReturnsOnCall[len(fake.deleteInstanceArgsForCall)]
-	fake.deleteInstanceArgsForCall = append(fake.deleteInstanceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-	}{arg1, arg2})
+	fake.deleteInstanceArgsForCall = append(fake.deleteInstanceArgsForCall, FakeSpaceClientDeleteInstanceArgs{arg1, arg2})
 	stub := fake.DeleteInstanceStub
 	fakeReturns := fake.deleteInstanceReturns
 	fake.recordInvocation("DeleteInstance", []interface{}{arg1, arg2})
@@ -385,7 +416,15 @@ func (fake *FakeSpaceClient) DeleteInstanceArgsForCall(i int) (context.Context, 
 	fake.deleteInstanceMutex.RLock()
 	defer fake.deleteInstanceMutex.RUnlock()
 	argsForCall := fake.deleteInstanceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeSpaceClient) DeleteInstanceArgs() []FakeSpaceClientDeleteInstanceArgs {
+	fake.deleteInstanceMutex.RLock()
+	defer fake.deleteInstanceMutex.RUnlock()
+	args := make([]FakeSpaceClientDeleteInstanceArgs, len(fake.deleteInstanceArgsForCall))
+	copy(args, fake.deleteInstanceArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) DeleteInstanceReturns(result1 error) {
@@ -414,12 +453,7 @@ func (fake *FakeSpaceClient) DeleteInstanceReturnsOnCall(i int, result1 error) {
 func (fake *FakeSpaceClient) FindServicePlan(arg1 context.Context, arg2 string, arg3 string, arg4 string) (string, error) {
 	fake.findServicePlanMutex.Lock()
 	ret, specificReturn := fake.findServicePlanReturnsOnCall[len(fake.findServicePlanArgsForCall)]
-	fake.findServicePlanArgsForCall = append(fake.findServicePlanArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 string
-	}{arg1, arg2, arg3, arg4})
+	fake.findServicePlanArgsForCall = append(fake.findServicePlanArgsForCall, FakeSpaceClientFindServicePlanArgs{arg1, arg2, arg3, arg4})
 	stub := fake.FindServicePlanStub
 	fakeReturns := fake.findServicePlanReturns
 	fake.recordInvocation("FindServicePlan", []interface{}{arg1, arg2, arg3, arg4})
@@ -449,7 +483,15 @@ func (fake *FakeSpaceClient) FindServicePlanArgsForCall(i int) (context.Context,
 	fake.findServicePlanMutex.RLock()
 	defer fake.findServicePlanMutex.RUnlock()
 	argsForCall := fake.findServicePlanArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4
+}
+
+func (fake *FakeSpaceClient) FindServicePlanArgs() []FakeSpaceClientFindServicePlanArgs {
+	fake.findServicePlanMutex.RLock()
+	defer fake.findServicePlanMutex.RUnlock()
+	args := make([]FakeSpaceClientFindServicePlanArgs, len(fake.findServicePlanArgsForCall))
+	copy(args, fake.findServicePlanArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) FindServicePlanReturns(result1 string, result2 error) {
@@ -481,10 +523,7 @@ func (fake *FakeSpaceClient) FindServicePlanReturnsOnCall(i int, result1 string,
 func (fake *FakeSpaceClient) GetBinding(arg1 context.Context, arg2 map[string]string) (*facade.Binding, error) {
 	fake.getBindingMutex.Lock()
 	ret, specificReturn := fake.getBindingReturnsOnCall[len(fake.getBindingArgsForCall)]
-	fake.getBindingArgsForCall = append(fake.getBindingArgsForCall, struct {
-		arg1 context.Context
-		arg2 map[string]string
-	}{arg1, arg2})
+	fake.getBindingArgsForCall = append(fake.getBindingArgsForCall, FakeSpaceClientGetBindingArgs{arg1, arg2})
 	stub := fake.GetBindingStub
 	fakeReturns := fake.getBindingReturns
 	fake.recordInvocation("GetBinding", []interface{}{arg1, arg2})
@@ -514,7 +553,15 @@ func (fake *FakeSpaceClient) GetBindingArgsForCall(i int) (context.Context, map[
 	fake.getBindingMutex.RLock()
 	defer fake.getBindingMutex.RUnlock()
 	argsForCall := fake.getBindingArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeSpaceClient) GetBindingArgs() []FakeSpaceClientGetBindingArgs {
+	fake.getBindingMutex.RLock()
+	defer fake.getBindingMutex.RUnlock()
+	args := make([]FakeSpaceClientGetBindingArgs, len(fake.getBindingArgsForCall))
+	copy(args, fake.getBindingArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) GetBindingReturns(result1 *facade.Binding, result2 error) {
@@ -546,10 +593,7 @@ func (fake *FakeSpaceClient) GetBindingReturnsOnCall(i int, result1 *facade.Bind
 func (fake *FakeSpaceClient) GetInstance(arg1 context.Context, arg2 map[string]string) (*facade.Instance, error) {
 	fake.getInstanceMutex.Lock()
 	ret, specificReturn := fake.getInstanceReturnsOnCall[len(fake.getInstanceArgsForCall)]
-	fake.getInstanceArgsForCall = append(fake.getInstanceArgsForCall, struct {
-		arg1 context.Context
-		arg2 map[string]string
-	}{arg1, arg2})
+	fake.getInstanceArgsForCall = append(fake.getInstanceArgsForCall, FakeSpaceClientGetInstanceArgs{arg1, arg2})
 	stub := fake.GetInstanceStub
 	fakeReturns := fake.getInstanceReturns
 	fake.recordInvocation("GetInstance", []interface{}{arg1, arg2})
@@ -579,7 +623,15 @@ func (fake *FakeSpaceClient) GetInstanceArgsForCall(i int) (context.Context, map
 	fake.getInstanceMutex.RLock()
 	defer fake.getInstanceMutex.RUnlock()
 	argsForCall := fake.getInstanceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeSpaceClient) GetInstanceArgs() []FakeSpaceClientGetInstanceArgs {
+	fake.getInstanceMutex.RLock()
+	defer fake.getInstanceMutex.RUnlock()
+	args := make([]FakeSpaceClientGetInstanceArgs, len(fake.getInstanceArgsForCall))
+	copy(args, fake.getInstanceArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) GetInstanceReturns(result1 *facade.Instance, result2 error) {
@@ -611,12 +663,7 @@ func (fake *FakeSpaceClient) GetInstanceReturnsOnCall(i int, result1 *facade.Ins
 func (fake *FakeSpaceClient) UpdateBinding(arg1 context.Context, arg2 string, arg3 int64, arg4 map[string]interface{}) error {
 	fake.updateBindingMutex.Lock()
 	ret, specificReturn := fake.updateBindingReturnsOnCall[len(fake.updateBindingArgsForCall)]
-	fake.updateBindingArgsForCall = append(fake.updateBindingArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 int64
-		arg4 map[string]interface{}
-	}{arg1, arg2, arg3, arg4})
+	fake.updateBindingArgsForCall = append(fake.updateBindingArgsForCall, FakeSpaceClientUpdateBindingArgs{arg1, arg2, arg3, arg4})
 	stub := fake.UpdateBindingStub
 	fakeReturns := fake.updateBindingReturns
 	fake.recordInvocation("UpdateBinding", []interface{}{arg1, arg2, arg3, arg4})
@@ -646,7 +693,15 @@ func (fake *FakeSpaceClient) UpdateBindingArgsForCall(i int) (context.Context, s
 	fake.updateBindingMutex.RLock()
 	defer fake.updateBindingMutex.RUnlock()
 	argsForCall := fake.updateBindingArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4
+}
+
+func (fake *FakeSpaceClient) UpdateBindingArgs() []FakeSpaceClientUpdateBindingArgs {
+	fake.updateBindingMutex.RLock()
+	defer fake.updateBindingMutex.RUnlock()
+	args := make([]FakeSpaceClientUpdateBindingArgs, len(fake.updateBindingArgsForCall))
+	copy(args, fake.updateBindingArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) UpdateBindingReturns(result1 error) {
@@ -680,15 +735,7 @@ func (fake *FakeSpaceClient) UpdateInstance(arg1 context.Context, arg2 string, a
 	}
 	fake.updateInstanceMutex.Lock()
 	ret, specificReturn := fake.updateInstanceReturnsOnCall[len(fake.updateInstanceArgsForCall)]
-	fake.updateInstanceArgsForCall = append(fake.updateInstanceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 string
-		arg5 map[string]interface{}
-		arg6 []string
-		arg7 int64
-	}{arg1, arg2, arg3, arg4, arg5, arg6Copy, arg7})
+	fake.updateInstanceArgsForCall = append(fake.updateInstanceArgsForCall, FakeSpaceClientUpdateInstanceArgs{arg1, arg2, arg3, arg4, arg5, arg6Copy, arg7})
 	stub := fake.UpdateInstanceStub
 	fakeReturns := fake.updateInstanceReturns
 	fake.recordInvocation("UpdateInstance", []interface{}{arg1, arg2, arg3, arg4, arg5, arg6Copy, arg7})
@@ -718,7 +765,15 @@ func (fake *FakeSpaceClient) UpdateInstanceArgsForCall(i int) (context.Context, 
 	fake.updateInstanceMutex.RLock()
 	defer fake.updateInstanceMutex.RUnlock()
 	argsForCall := fake.updateInstanceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4, argsForCall.arg5, argsForCall.arg6, argsForCall.arg7
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4, argsForCall.Arg5, argsForCall.Arg6, argsForCall.Arg7
+}
+
+func (fake *FakeSpaceClient) UpdateInstanceArgs() []FakeSpaceClientUpdateInstanceArgs {
+	fake.updateInstanceMutex.RLock()
+	defer fake.updateInstanceMutex.RUnlock()
+	args := make([]FakeSpaceClientUpdateInstanceArgs, len(fake.updateInstanceArgsForCall))
+	copy(args, fake.updateInstanceArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceClient) UpdateInstanceReturns(result1 error) {
@@ -747,24 +802,6 @@ func (fake *FakeSpaceClient) UpdateInstanceReturnsOnCall(i int, result1 error) {
 func (fake *FakeSpaceClient) Invocations() map[string][][]interface{} {
 	fake.invocationsMutex.RLock()
 	defer fake.invocationsMutex.RUnlock()
-	fake.createBindingMutex.RLock()
-	defer fake.createBindingMutex.RUnlock()
-	fake.createInstanceMutex.RLock()
-	defer fake.createInstanceMutex.RUnlock()
-	fake.deleteBindingMutex.RLock()
-	defer fake.deleteBindingMutex.RUnlock()
-	fake.deleteInstanceMutex.RLock()
-	defer fake.deleteInstanceMutex.RUnlock()
-	fake.findServicePlanMutex.RLock()
-	defer fake.findServicePlanMutex.RUnlock()
-	fake.getBindingMutex.RLock()
-	defer fake.getBindingMutex.RUnlock()
-	fake.getInstanceMutex.RLock()
-	defer fake.getInstanceMutex.RUnlock()
-	fake.updateBindingMutex.RLock()
-	defer fake.updateBindingMutex.RUnlock()
-	fake.updateInstanceMutex.RLock()
-	defer fake.updateInstanceMutex.RUnlock()
 	copiedInvocations := map[string][][]interface{}{}
 	for key, value := range fake.invocations {
 		copiedInvocations[key] = value
@@ -772,9 +809,18 @@ func (fake *FakeSpaceClient) Invocations() map[string][][]interface{} {
 	return copiedInvocations
 }
 
+func (fake *FakeSpaceClient) CallOrder() []string {
+	fake.invocationsMutex.RLock()
+	defer fake.invocationsMutex.RUnlock()
+	order := make([]string, len(fake.callOrder))
+	copy(order, fake.callOrder)
+	return order
+}
+
 func (fake *FakeSpaceClient) recordInvocation(key string, args []interface{}) {
 	fake.invocationsMutex.Lock()
 	defer fake.invocationsMutex.Unlock()
+	fake.callOrder = append(fake.callOrder, key)
 	if fake.invocations == nil {
 		fake.invocations = map[string][][]interface{}{}
 	}
