@@ -6,29 +6,18 @@ SPDX-License-Identifier: Apache-2.0
 package v1alpha1
 
 import (
+	"context"
 	"fmt"
 
 	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 )
 
 // log is for logging in this package.
 var serviceinstancelog = logf.Log.WithName("serviceinstance-resource")
 
-func (r *ServiceInstance) SetupWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).
-		For(r).
-		Complete()
-}
-
-// +kubebuilder:webhook:path=/mutate-cf-cs-sap-com-v1alpha1-serviceinstance,mutating=true,failurePolicy=fail,sideEffects=None,groups=cf.cs.sap.com,resources=serviceinstances,verbs=create;update,versions=v1alpha1,name=mserviceinstance.kb.io,admissionReviewVersions=v1
-
-var _ webhook.Defaulter = &ServiceInstance{}
-
-// Default implements webhook.Defaulter so a webhook will be registered for the type
 func (r *ServiceInstance) Default() {
 	serviceinstancelog.V(2).Info("Default", "name", r.Name)
 
@@ -47,11 +36,6 @@ func (r *ServiceInstance) Default() {
 	}
 }
 
-// +kubebuilder:webhook:path=/validate-cf-cs-sap-com-v1alpha1-serviceinstance,mutating=false,failurePolicy=fail,sideEffects=None,groups=cf.cs.sap.com,resources=serviceinstances,verbs=create;update,versions=v1alpha1,name=vserviceinstance.kb.io,admissionReviewVersions=v1
-
-var _ webhook.Validator = &ServiceInstance{}
-
-// ValidateCreate implements webhook.Validator so a webhook will be registered for the type
 func (r *ServiceInstance) ValidateCreate() (admission.Warnings, error) {
 	serviceinstancelog.V(2).Info("Validate create", "name", r.Name)
 
@@ -68,7 +52,6 @@ func (r *ServiceInstance) ValidateCreate() (admission.Warnings, error) {
 	return nil, nil
 }
 
-// ValidateUpdate implements webhook.Validator so a webhook will be registered for the type
 func (r *ServiceInstance) ValidateUpdate(old runtime.Object) (admission.Warnings, error) {
 	serviceinstancelog.V(2).Info("Validate update", "name", r.Name)
 	s := old.(*ServiceInstance)
@@ -104,9 +87,43 @@ func (r *ServiceInstance) ValidateUpdate(old runtime.Object) (admission.Warnings
 	return nil, nil
 }
 
-// ValidateDelete implements webhook.Validator so a webhook will be registered for the type
 func (r *ServiceInstance) ValidateDelete() (admission.Warnings, error) {
 	serviceinstancelog.V(2).Info("Validate delete", "name", r.Name)
 
 	return nil, nil
+}
+
+type ServiceInstanceWebhook struct{}
+
+func (w *ServiceInstanceWebhook) SetupWebhookWithManager(mgr ctrl.Manager) error {
+	return ctrl.NewWebhookManagedBy(mgr, &ServiceInstance{}).
+		WithValidator(w).
+		WithDefaulter(w).
+		Complete()
+}
+
+func (w *ServiceInstanceWebhook) Default(ctx context.Context, obj *ServiceInstance) error {
+	serviceinstancelog.V(2).Info("Default", "name", obj.Name)
+
+	obj.Default()
+
+	return nil
+}
+
+func (w *ServiceInstanceWebhook) ValidateCreate(ctx context.Context, obj *ServiceInstance) (admission.Warnings, error) {
+	serviceinstancelog.V(2).Info("Validate create", "name", obj.Name)
+
+	return obj.ValidateCreate()
+}
+
+func (w *ServiceInstanceWebhook) ValidateUpdate(ctx context.Context, oldObj *ServiceInstance, newObj *ServiceInstance) (admission.Warnings, error) {
+	serviceinstancelog.V(2).Info("Validate update", "name", newObj.Name)
+
+	return newObj.ValidateUpdate(oldObj)
+}
+
+func (w *ServiceInstanceWebhook) ValidateDelete(ctx context.Context, obj *ServiceInstance) (admission.Warnings, error) {
+	serviceinstancelog.V(2).Info("Validate delete", "name", obj.Name)
+
+	return obj.ValidateDelete()
 }

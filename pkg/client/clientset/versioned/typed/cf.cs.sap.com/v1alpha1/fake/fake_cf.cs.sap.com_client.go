@@ -18,19 +18,19 @@ type FakeCfV1alpha1 struct {
 }
 
 func (c *FakeCfV1alpha1) ClusterSpaces() v1alpha1.ClusterSpaceInterface {
-	return &FakeClusterSpaces{c}
+	return newFakeClusterSpaces(c)
 }
 
 func (c *FakeCfV1alpha1) ServiceBindings(namespace string) v1alpha1.ServiceBindingInterface {
-	return &FakeServiceBindings{c, namespace}
+	return newFakeServiceBindings(c, namespace)
 }
 
 func (c *FakeCfV1alpha1) ServiceInstances(namespace string) v1alpha1.ServiceInstanceInterface {
-	return &FakeServiceInstances{c, namespace}
+	return newFakeServiceInstances(c, namespace)
 }
 
 func (c *FakeCfV1alpha1) Spaces(namespace string) v1alpha1.SpaceInterface {
-	return &FakeSpaces{c, namespace}
+	return newFakeSpaces(c, namespace)
 }
 
 // RESTClient returns a RESTClient that is used to communicate

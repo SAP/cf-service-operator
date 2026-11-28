@@ -175,19 +175,19 @@ func main() {
 		os.Exit(1)
 	}
 	if enableWebhooks {
-		if err = (&cfv1alpha1.Space{}).SetupWebhookWithManager(mgr); err != nil {
+		if err = (&cfv1alpha1.SpaceWebhook{}).SetupWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "Space")
 			os.Exit(1)
 		}
-		if err = (&cfv1alpha1.ClusterSpace{}).SetupWebhookWithManager(mgr); err != nil {
+		if err = (&cfv1alpha1.ClusterSpaceWebhook{}).SetupWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "ClusterSpace")
 			os.Exit(1)
 		}
-		if err = (&cfv1alpha1.ServiceInstance{}).SetupWebhookWithManager(mgr); err != nil {
+		if err = (&cfv1alpha1.ServiceInstanceWebhook{}).SetupWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "ServiceInstance")
 			os.Exit(1)
 		}
-		if err = (&cfv1alpha1.ServiceBinding{}).SetupWebhookWithManager(mgr); err != nil {
+		if err = (&cfv1alpha1.ServiceBindingWebhook{}).SetupWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "ServiceBinding")
 			os.Exit(1)
 		}

@@ -8,25 +8,54 @@ SPDX-License-Identifier: Apache-2.0
 package v1alpha1
 
 import (
-	"context"
+	context "context"
 	time "time"
 
-	cfcssapcomv1alpha1 "github.com/sap/cf-service-operator/api/v1alpha1"
+	apiscfcssapcomv1alpha1 "github.com/sap/cf-service-operator/api/v1alpha1"
 	versioned "github.com/sap/cf-service-operator/pkg/client/clientset/versioned"
 	internalinterfaces "github.com/sap/cf-service-operator/pkg/client/informers/externalversions/internalinterfaces"
-	v1alpha1 "github.com/sap/cf-service-operator/pkg/client/listers/cf.cs.sap.com/v1alpha1"
+	cfcssapcomv1alpha1 "github.com/sap/cf-service-operator/pkg/client/listers/cf.cs.sap.com/v1alpha1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	runtime "k8s.io/apimachinery/pkg/runtime"
+	schema "k8s.io/apimachinery/pkg/runtime/schema"
 	watch "k8s.io/apimachinery/pkg/watch"
 	cache "k8s.io/client-go/tools/cache"
 )
 
 // ServiceInstanceInformer provides access to a shared informer and lister for
-// ServiceInstances.
+// ServiceInstances. Prefer using the type-safe variant (see [TypedServiceInstanceInformer]).
 type ServiceInstanceInformer interface {
 	Informer() cache.SharedIndexInformer
-	Lister() v1alpha1.ServiceInstanceLister
+	Lister() cfcssapcomv1alpha1.ServiceInstanceLister
 }
+
+// TypedServiceInstanceInformer provides access to a shared informer and lister for
+// ServiceInstances, including the type-safe TypedInformer variant.
+// It is a superset of ServiceInstanceInformer.
+type TypedServiceInstanceInformer interface {
+	Informer() cache.SharedIndexInformer
+	TypedInformer() ServiceInstanceIndexInformer
+	Lister() cfcssapcomv1alpha1.ServiceInstanceLister
+}
+
+// ServiceInstanceIndexInformer is a wrapper around the underlying [cache.SharedIndexInformer]
+// with type-safe variants of several methods.
+type ServiceInstanceIndexInformer cache.TypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ServiceInstance]
+
+// ServiceInstanceHandlerFuncs is a specialization of [cache.TypedResourceEventHandlerFuncs] for ServiceInstance.
+type ServiceInstanceHandlerFuncs = cache.TypedResourceEventHandlerFuncs[*apiscfcssapcomv1alpha1.ServiceInstance]
+
+// ServiceInstanceDetailedHandlerFuncs is a specialization of [cache.TypedResourceEventHandlerDetailedFuncs] for ServiceInstance.
+type ServiceInstanceDetailedHandlerFuncs = cache.TypedResourceEventHandlerDetailedFuncs[*apiscfcssapcomv1alpha1.ServiceInstance]
+
+// ServiceInstanceFilteringHandler is a specialization of [cache.TypedFilteringResourceEventHandler] for ServiceInstance.
+type ServiceInstanceFilteringHandler = cache.TypedFilteringResourceEventHandler[*apiscfcssapcomv1alpha1.ServiceInstance]
+
+// ServiceInstanceIndexers is a specialization of [cache.TypedIndexers] for ServiceInstance.
+type ServiceInstanceIndexers = cache.TypedIndexers[*apiscfcssapcomv1alpha1.ServiceInstance]
+
+// DeletedServiceInstance is a specialization of [cache.DeletedObject] for ServiceInstance.
+type DeletedServiceInstance = cache.DeletedObject[*apiscfcssapcomv1alpha1.ServiceInstance]
 
 type serviceInstanceInformer struct {
 	factory          internalinterfaces.SharedInformerFactory
@@ -37,43 +66,132 @@ type serviceInstanceInformer struct {
 // NewServiceInstanceInformer constructs a new informer for ServiceInstance type.
 // Always prefer using an informer factory to get a shared informer instead of getting an independent
 // one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedServiceInstanceInformer]).
 func NewServiceInstanceInformer(client versioned.Interface, namespace string, resyncPeriod time.Duration, indexers cache.Indexers) cache.SharedIndexInformer {
-	return NewFilteredServiceInstanceInformer(client, namespace, resyncPeriod, indexers, nil)
+	return NewServiceInstanceInformerWithOptions(client, namespace, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: indexers})
+}
+
+// NewTypedServiceInstanceInformer constructs a new informer for ServiceInstance type.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedServiceInstanceInformer(client versioned.Interface, namespace string, resyncPeriod time.Duration, indexers ServiceInstanceIndexers) ServiceInstanceIndexInformer {
+	return NewTypedServiceInstanceInformerWithOptions(client, namespace, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.TypedIndexersToIndexers(indexers)})
 }
 
 // NewFilteredServiceInstanceInformer constructs a new informer for ServiceInstance type.
 // Always prefer using an informer factory to get a shared informer instead of getting an independent
 // one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedFilteredServiceInstanceInformer]).
 func NewFilteredServiceInstanceInformer(client versioned.Interface, namespace string, resyncPeriod time.Duration, indexers cache.Indexers, tweakListOptions internalinterfaces.TweakListOptionsFunc) cache.SharedIndexInformer {
-	return cache.NewSharedIndexInformer(
-		&cache.ListWatch{
-			ListFunc: func(options v1.ListOptions) (runtime.Object, error) {
+	return NewTypedServiceInstanceInformerWithOptions(client, namespace, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: indexers, TweakListOptions: tweakListOptions})
+}
+
+// NewTypedFilteredServiceInstanceInformer constructs a new informer for ServiceInstance type.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedFilteredServiceInstanceInformer(client versioned.Interface, namespace string, resyncPeriod time.Duration, indexers ServiceInstanceIndexers, tweakListOptions internalinterfaces.TweakListOptionsFunc) ServiceInstanceIndexInformer {
+	return NewTypedServiceInstanceInformerWithOptions(client, namespace, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.TypedIndexersToIndexers(indexers), TweakListOptions: tweakListOptions})
+}
+
+// NewServiceInstanceInformerWithOptions constructs a new informer for ServiceInstance type with additional options.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+// If you really need an independent one, prefer using the type-safe variant (see [NewTypedServiceInstanceInformerWithOptions]).
+func NewServiceInstanceInformerWithOptions(client versioned.Interface, namespace string, options internalinterfaces.InformerOptions) cache.SharedIndexInformer {
+	return NewTypedServiceInstanceInformerWithOptions(client, namespace, options)
+}
+
+// NewTypedServiceInstanceInformerWithOptions constructs a new informer for ServiceInstance type with additional options.
+// Always prefer using an informer factory to get a shared informer instead of getting an independent
+// one. This reduces memory footprint and number of connections to the server.
+func NewTypedServiceInstanceInformerWithOptions(client versioned.Interface, namespace string, options internalinterfaces.InformerOptions) ServiceInstanceIndexInformer {
+	gvr := schema.GroupVersionResource{Group: "cf.cs.sap.com", Version: "v1alpha1", Resource: "serviceinstances"}
+	identifier := options.InformerName.WithResource(gvr)
+	tweakListOptions := options.TweakListOptions
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ServiceInstance](cache.NewSharedIndexInformerWithOptions(
+		cache.ToListWatcherWithWatchListSemantics(&cache.ListWatch{
+			ListFunc: func(opts v1.ListOptions) (runtime.Object, error) {
 				if tweakListOptions != nil {
-					tweakListOptions(&options)
+					tweakListOptions(&opts)
 				}
-				return client.CfV1alpha1().ServiceInstances(namespace).List(context.TODO(), options)
+				return client.CfV1alpha1().ServiceInstances(namespace).List(context.Background(), opts)
 			},
-			WatchFunc: func(options v1.ListOptions) (watch.Interface, error) {
+			WatchFunc: func(opts v1.ListOptions) (watch.Interface, error) {
 				if tweakListOptions != nil {
-					tweakListOptions(&options)
+					tweakListOptions(&opts)
 				}
-				return client.CfV1alpha1().ServiceInstances(namespace).Watch(context.TODO(), options)
+				return client.CfV1alpha1().ServiceInstances(namespace).Watch(context.Background(), opts)
 			},
+			ListWithContextFunc: func(ctx context.Context, opts v1.ListOptions) (runtime.Object, error) {
+				if tweakListOptions != nil {
+					tweakListOptions(&opts)
+				}
+				return client.CfV1alpha1().ServiceInstances(namespace).List(ctx, opts)
+			},
+			WatchFuncWithContext: func(ctx context.Context, opts v1.ListOptions) (watch.Interface, error) {
+				if tweakListOptions != nil {
+					tweakListOptions(&opts)
+				}
+				return client.CfV1alpha1().ServiceInstances(namespace).Watch(ctx, opts)
+			},
+		}, client),
+		&apiscfcssapcomv1alpha1.ServiceInstance{},
+		cache.SharedIndexInformerOptions{
+			ResyncPeriod: options.ResyncPeriod,
+			Indexers:     options.Indexers,
+			Identifier:   identifier,
 		},
-		&cfcssapcomv1alpha1.ServiceInstance{},
-		resyncPeriod,
-		indexers,
-	)
+	))
 }
 
 func (f *serviceInstanceInformer) defaultInformer(client versioned.Interface, resyncPeriod time.Duration) cache.SharedIndexInformer {
-	return NewFilteredServiceInstanceInformer(client, f.namespace, resyncPeriod, cache.Indexers{cache.NamespaceIndex: cache.MetaNamespaceIndexFunc}, f.tweakListOptions)
+	return NewTypedServiceInstanceInformerWithOptions(client, f.namespace, internalinterfaces.InformerOptions{ResyncPeriod: resyncPeriod, Indexers: cache.Indexers{cache.NamespaceIndex: cache.MetaNamespaceIndexFunc}, InformerName: f.factory.InformerName(), TweakListOptions: f.tweakListOptions})
 }
 
 func (f *serviceInstanceInformer) Informer() cache.SharedIndexInformer {
-	return f.factory.InformerFor(&cfcssapcomv1alpha1.ServiceInstance{}, f.defaultInformer)
+	return f.TypedInformer()
 }
 
-func (f *serviceInstanceInformer) Lister() v1alpha1.ServiceInstanceLister {
-	return v1alpha1.NewServiceInstanceLister(f.Informer().GetIndexer())
+func (f *serviceInstanceInformer) TypedInformer() ServiceInstanceIndexInformer {
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ServiceInstance](f.factory.InformerFor(&apiscfcssapcomv1alpha1.ServiceInstance{}, f.defaultInformer))
+}
+
+func (f *serviceInstanceInformer) Lister() cfcssapcomv1alpha1.ServiceInstanceLister {
+	return cfcssapcomv1alpha1.NewServiceInstanceLister(f.Informer().GetIndexer())
+}
+
+// ToTypedServiceInstanceInformer converts an untyped informer into a TypedServiceInstanceInformer.
+//
+// WARNING: this conversion is only safe if the informer handles objects of type
+// *ServiceInstance. If that is not the case, calling type-safe methods of the returned
+// TypedServiceInstanceInformer leads to runtime panics. A safer alternative is to pass
+// around a TypedServiceInstanceInformer instances that was obtained from a
+// SharedInformerFactory.
+func ToTypedServiceInstanceInformer(informer ServiceInstanceInformer) TypedServiceInstanceInformer {
+	if informer, ok := informer.(TypedServiceInstanceInformer); ok {
+		return informer
+	}
+	return &serviceInstanceTypedInformerAdapter{informer}
+}
+
+type serviceInstanceTypedInformerAdapter struct {
+	ServiceInstanceInformer
+}
+
+func (a *serviceInstanceTypedInformerAdapter) TypedInformer() ServiceInstanceIndexInformer {
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ServiceInstance](a.Informer())
+}
+
+// ToServiceInstanceIndexInformer converts an untyped informer into a ServiceInstanceIndexInformer.
+//
+// WARNING: this conversion is only safe if the informer handles objects of type
+// *ServiceInstance. If that is not the case, calling type-safe methods of the returned
+// ServiceInstanceIndexInformer leads to runtime panics. A safer alternative is to pass
+// around a ServiceInstanceIndexInformer instances that was obtained from a
+// SharedInformerFactory.
+func ToServiceInstanceIndexInformer(informer cache.SharedIndexInformer) ServiceInstanceIndexInformer {
+	if informer, ok := informer.(ServiceInstanceIndexInformer); ok {
+		return informer
+	}
+	return cache.NewTypedSharedIndexInformer[*apiscfcssapcomv1alpha1.ServiceInstance](informer)
 }

@@ -15,25 +15,27 @@ import (
 type FakeSpaceHealthChecker struct {
 	CheckStub        func(context.Context) error
 	checkMutex       sync.RWMutex
-	checkArgsForCall []struct {
-		arg1 context.Context
-	}
-	checkReturns struct {
+	checkArgsForCall []FakeSpaceHealthCheckerCheckArgs
+	checkReturns     struct {
 		result1 error
 	}
 	checkReturnsOnCall map[int]struct {
 		result1 error
 	}
 	invocations      map[string][][]interface{}
+	callOrder        []string
 	invocationsMutex sync.RWMutex
+}
+
+// FakeSpaceHealthCheckerCheckArgs holds the arguments of one call to Check.
+type FakeSpaceHealthCheckerCheckArgs struct {
+	Arg1 context.Context
 }
 
 func (fake *FakeSpaceHealthChecker) Check(arg1 context.Context) error {
 	fake.checkMutex.Lock()
 	ret, specificReturn := fake.checkReturnsOnCall[len(fake.checkArgsForCall)]
-	fake.checkArgsForCall = append(fake.checkArgsForCall, struct {
-		arg1 context.Context
-	}{arg1})
+	fake.checkArgsForCall = append(fake.checkArgsForCall, FakeSpaceHealthCheckerCheckArgs{arg1})
 	stub := fake.CheckStub
 	fakeReturns := fake.checkReturns
 	fake.recordInvocation("Check", []interface{}{arg1})
@@ -63,7 +65,15 @@ func (fake *FakeSpaceHealthChecker) CheckArgsForCall(i int) context.Context {
 	fake.checkMutex.RLock()
 	defer fake.checkMutex.RUnlock()
 	argsForCall := fake.checkArgsForCall[i]
-	return argsForCall.arg1
+	return argsForCall.Arg1
+}
+
+func (fake *FakeSpaceHealthChecker) CheckArgs() []FakeSpaceHealthCheckerCheckArgs {
+	fake.checkMutex.RLock()
+	defer fake.checkMutex.RUnlock()
+	args := make([]FakeSpaceHealthCheckerCheckArgs, len(fake.checkArgsForCall))
+	copy(args, fake.checkArgsForCall)
+	return args
 }
 
 func (fake *FakeSpaceHealthChecker) CheckReturns(result1 error) {
@@ -92,8 +102,6 @@ func (fake *FakeSpaceHealthChecker) CheckReturnsOnCall(i int, result1 error) {
 func (fake *FakeSpaceHealthChecker) Invocations() map[string][][]interface{} {
 	fake.invocationsMutex.RLock()
 	defer fake.invocationsMutex.RUnlock()
-	fake.checkMutex.RLock()
-	defer fake.checkMutex.RUnlock()
 	copiedInvocations := map[string][][]interface{}{}
 	for key, value := range fake.invocations {
 		copiedInvocations[key] = value
@@ -101,9 +109,18 @@ func (fake *FakeSpaceHealthChecker) Invocations() map[string][][]interface{} {
 	return copiedInvocations
 }
 
+func (fake *FakeSpaceHealthChecker) CallOrder() []string {
+	fake.invocationsMutex.RLock()
+	defer fake.invocationsMutex.RUnlock()
+	order := make([]string, len(fake.callOrder))
+	copy(order, fake.callOrder)
+	return order
+}
+
 func (fake *FakeSpaceHealthChecker) recordInvocation(key string, args []interface{}) {
 	fake.invocationsMutex.Lock()
 	defer fake.invocationsMutex.Unlock()
+	fake.callOrder = append(fake.callOrder, key)
 	if fake.invocations == nil {
 		fake.invocations = map[string][][]interface{}{}
 	}

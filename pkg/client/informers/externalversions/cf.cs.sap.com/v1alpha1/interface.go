@@ -14,13 +14,13 @@ import (
 // Interface provides access to all the informers in this group version.
 type Interface interface {
 	// ClusterSpaces returns a ClusterSpaceInformer.
-	ClusterSpaces() ClusterSpaceInformer
+	ClusterSpaces() TypedClusterSpaceInformer
 	// ServiceBindings returns a ServiceBindingInformer.
-	ServiceBindings() ServiceBindingInformer
+	ServiceBindings() TypedServiceBindingInformer
 	// ServiceInstances returns a ServiceInstanceInformer.
-	ServiceInstances() ServiceInstanceInformer
+	ServiceInstances() TypedServiceInstanceInformer
 	// Spaces returns a SpaceInformer.
-	Spaces() SpaceInformer
+	Spaces() TypedSpaceInformer
 }
 
 type version struct {
@@ -34,22 +34,22 @@ func New(f internalinterfaces.SharedInformerFactory, namespace string, tweakList
 	return &version{factory: f, namespace: namespace, tweakListOptions: tweakListOptions}
 }
 
-// ClusterSpaces returns a ClusterSpaceInformer.
-func (v *version) ClusterSpaces() ClusterSpaceInformer {
+// ClusterSpaces returns a TypedClusterSpaceInformer.
+func (v *version) ClusterSpaces() TypedClusterSpaceInformer {
 	return &clusterSpaceInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
-// ServiceBindings returns a ServiceBindingInformer.
-func (v *version) ServiceBindings() ServiceBindingInformer {
+// ServiceBindings returns a TypedServiceBindingInformer.
+func (v *version) ServiceBindings() TypedServiceBindingInformer {
 	return &serviceBindingInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// ServiceInstances returns a ServiceInstanceInformer.
-func (v *version) ServiceInstances() ServiceInstanceInformer {
+// ServiceInstances returns a TypedServiceInstanceInformer.
+func (v *version) ServiceInstances() TypedServiceInstanceInformer {
 	return &serviceInstanceInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
-// Spaces returns a SpaceInformer.
-func (v *version) Spaces() SpaceInformer {
+// Spaces returns a TypedSpaceInformer.
+func (v *version) Spaces() TypedSpaceInformer {
 	return &spaceInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }

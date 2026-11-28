@@ -15,12 +15,8 @@ import (
 type FakeOrganizationClient struct {
 	AddAuditorStub        func(context.Context, string, string) error
 	addAuditorMutex       sync.RWMutex
-	addAuditorArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}
-	addAuditorReturns struct {
+	addAuditorArgsForCall []FakeOrganizationClientAddAuditorArgs
+	addAuditorReturns     struct {
 		result1 error
 	}
 	addAuditorReturnsOnCall map[int]struct {
@@ -28,12 +24,8 @@ type FakeOrganizationClient struct {
 	}
 	AddDeveloperStub        func(context.Context, string, string) error
 	addDeveloperMutex       sync.RWMutex
-	addDeveloperArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}
-	addDeveloperReturns struct {
+	addDeveloperArgsForCall []FakeOrganizationClientAddDeveloperArgs
+	addDeveloperReturns     struct {
 		result1 error
 	}
 	addDeveloperReturnsOnCall map[int]struct {
@@ -41,12 +33,8 @@ type FakeOrganizationClient struct {
 	}
 	AddManagerStub        func(context.Context, string, string) error
 	addManagerMutex       sync.RWMutex
-	addManagerArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}
-	addManagerReturns struct {
+	addManagerArgsForCall []FakeOrganizationClientAddManagerArgs
+	addManagerReturns     struct {
 		result1 error
 	}
 	addManagerReturnsOnCall map[int]struct {
@@ -54,13 +42,8 @@ type FakeOrganizationClient struct {
 	}
 	CreateSpaceStub        func(context.Context, string, string, int64) error
 	createSpaceMutex       sync.RWMutex
-	createSpaceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 int64
-	}
-	createSpaceReturns struct {
+	createSpaceArgsForCall []FakeOrganizationClientCreateSpaceArgs
+	createSpaceReturns     struct {
 		result1 error
 	}
 	createSpaceReturnsOnCall map[int]struct {
@@ -68,11 +51,8 @@ type FakeOrganizationClient struct {
 	}
 	DeleteSpaceStub        func(context.Context, string) error
 	deleteSpaceMutex       sync.RWMutex
-	deleteSpaceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-	}
-	deleteSpaceReturns struct {
+	deleteSpaceArgsForCall []FakeOrganizationClientDeleteSpaceArgs
+	deleteSpaceReturns     struct {
 		result1 error
 	}
 	deleteSpaceReturnsOnCall map[int]struct {
@@ -80,11 +60,8 @@ type FakeOrganizationClient struct {
 	}
 	GetSpaceStub        func(context.Context, string) (*facade.Space, error)
 	getSpaceMutex       sync.RWMutex
-	getSpaceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-	}
-	getSpaceReturns struct {
+	getSpaceArgsForCall []FakeOrganizationClientGetSpaceArgs
+	getSpaceReturns     struct {
 		result1 *facade.Space
 		result2 error
 	}
@@ -94,30 +71,71 @@ type FakeOrganizationClient struct {
 	}
 	UpdateSpaceStub        func(context.Context, string, string, int64) error
 	updateSpaceMutex       sync.RWMutex
-	updateSpaceArgsForCall []struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 int64
-	}
-	updateSpaceReturns struct {
+	updateSpaceArgsForCall []FakeOrganizationClientUpdateSpaceArgs
+	updateSpaceReturns     struct {
 		result1 error
 	}
 	updateSpaceReturnsOnCall map[int]struct {
 		result1 error
 	}
 	invocations      map[string][][]interface{}
+	callOrder        []string
 	invocationsMutex sync.RWMutex
+}
+
+// FakeOrganizationClientAddAuditorArgs holds the arguments of one call to AddAuditor.
+type FakeOrganizationClientAddAuditorArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+}
+
+// FakeOrganizationClientAddDeveloperArgs holds the arguments of one call to AddDeveloper.
+type FakeOrganizationClientAddDeveloperArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+}
+
+// FakeOrganizationClientAddManagerArgs holds the arguments of one call to AddManager.
+type FakeOrganizationClientAddManagerArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+}
+
+// FakeOrganizationClientCreateSpaceArgs holds the arguments of one call to CreateSpace.
+type FakeOrganizationClientCreateSpaceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 int64
+}
+
+// FakeOrganizationClientDeleteSpaceArgs holds the arguments of one call to DeleteSpace.
+type FakeOrganizationClientDeleteSpaceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+}
+
+// FakeOrganizationClientGetSpaceArgs holds the arguments of one call to GetSpace.
+type FakeOrganizationClientGetSpaceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+}
+
+// FakeOrganizationClientUpdateSpaceArgs holds the arguments of one call to UpdateSpace.
+type FakeOrganizationClientUpdateSpaceArgs struct {
+	Arg1 context.Context
+	Arg2 string
+	Arg3 string
+	Arg4 int64
 }
 
 func (fake *FakeOrganizationClient) AddAuditor(arg1 context.Context, arg2 string, arg3 string) error {
 	fake.addAuditorMutex.Lock()
 	ret, specificReturn := fake.addAuditorReturnsOnCall[len(fake.addAuditorArgsForCall)]
-	fake.addAuditorArgsForCall = append(fake.addAuditorArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}{arg1, arg2, arg3})
+	fake.addAuditorArgsForCall = append(fake.addAuditorArgsForCall, FakeOrganizationClientAddAuditorArgs{arg1, arg2, arg3})
 	stub := fake.AddAuditorStub
 	fakeReturns := fake.addAuditorReturns
 	fake.recordInvocation("AddAuditor", []interface{}{arg1, arg2, arg3})
@@ -147,7 +165,15 @@ func (fake *FakeOrganizationClient) AddAuditorArgsForCall(i int) (context.Contex
 	fake.addAuditorMutex.RLock()
 	defer fake.addAuditorMutex.RUnlock()
 	argsForCall := fake.addAuditorArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3
+}
+
+func (fake *FakeOrganizationClient) AddAuditorArgs() []FakeOrganizationClientAddAuditorArgs {
+	fake.addAuditorMutex.RLock()
+	defer fake.addAuditorMutex.RUnlock()
+	args := make([]FakeOrganizationClientAddAuditorArgs, len(fake.addAuditorArgsForCall))
+	copy(args, fake.addAuditorArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) AddAuditorReturns(result1 error) {
@@ -176,11 +202,7 @@ func (fake *FakeOrganizationClient) AddAuditorReturnsOnCall(i int, result1 error
 func (fake *FakeOrganizationClient) AddDeveloper(arg1 context.Context, arg2 string, arg3 string) error {
 	fake.addDeveloperMutex.Lock()
 	ret, specificReturn := fake.addDeveloperReturnsOnCall[len(fake.addDeveloperArgsForCall)]
-	fake.addDeveloperArgsForCall = append(fake.addDeveloperArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}{arg1, arg2, arg3})
+	fake.addDeveloperArgsForCall = append(fake.addDeveloperArgsForCall, FakeOrganizationClientAddDeveloperArgs{arg1, arg2, arg3})
 	stub := fake.AddDeveloperStub
 	fakeReturns := fake.addDeveloperReturns
 	fake.recordInvocation("AddDeveloper", []interface{}{arg1, arg2, arg3})
@@ -210,7 +232,15 @@ func (fake *FakeOrganizationClient) AddDeveloperArgsForCall(i int) (context.Cont
 	fake.addDeveloperMutex.RLock()
 	defer fake.addDeveloperMutex.RUnlock()
 	argsForCall := fake.addDeveloperArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3
+}
+
+func (fake *FakeOrganizationClient) AddDeveloperArgs() []FakeOrganizationClientAddDeveloperArgs {
+	fake.addDeveloperMutex.RLock()
+	defer fake.addDeveloperMutex.RUnlock()
+	args := make([]FakeOrganizationClientAddDeveloperArgs, len(fake.addDeveloperArgsForCall))
+	copy(args, fake.addDeveloperArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) AddDeveloperReturns(result1 error) {
@@ -239,11 +269,7 @@ func (fake *FakeOrganizationClient) AddDeveloperReturnsOnCall(i int, result1 err
 func (fake *FakeOrganizationClient) AddManager(arg1 context.Context, arg2 string, arg3 string) error {
 	fake.addManagerMutex.Lock()
 	ret, specificReturn := fake.addManagerReturnsOnCall[len(fake.addManagerArgsForCall)]
-	fake.addManagerArgsForCall = append(fake.addManagerArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-	}{arg1, arg2, arg3})
+	fake.addManagerArgsForCall = append(fake.addManagerArgsForCall, FakeOrganizationClientAddManagerArgs{arg1, arg2, arg3})
 	stub := fake.AddManagerStub
 	fakeReturns := fake.addManagerReturns
 	fake.recordInvocation("AddManager", []interface{}{arg1, arg2, arg3})
@@ -273,7 +299,15 @@ func (fake *FakeOrganizationClient) AddManagerArgsForCall(i int) (context.Contex
 	fake.addManagerMutex.RLock()
 	defer fake.addManagerMutex.RUnlock()
 	argsForCall := fake.addManagerArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3
+}
+
+func (fake *FakeOrganizationClient) AddManagerArgs() []FakeOrganizationClientAddManagerArgs {
+	fake.addManagerMutex.RLock()
+	defer fake.addManagerMutex.RUnlock()
+	args := make([]FakeOrganizationClientAddManagerArgs, len(fake.addManagerArgsForCall))
+	copy(args, fake.addManagerArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) AddManagerReturns(result1 error) {
@@ -302,12 +336,7 @@ func (fake *FakeOrganizationClient) AddManagerReturnsOnCall(i int, result1 error
 func (fake *FakeOrganizationClient) CreateSpace(arg1 context.Context, arg2 string, arg3 string, arg4 int64) error {
 	fake.createSpaceMutex.Lock()
 	ret, specificReturn := fake.createSpaceReturnsOnCall[len(fake.createSpaceArgsForCall)]
-	fake.createSpaceArgsForCall = append(fake.createSpaceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 int64
-	}{arg1, arg2, arg3, arg4})
+	fake.createSpaceArgsForCall = append(fake.createSpaceArgsForCall, FakeOrganizationClientCreateSpaceArgs{arg1, arg2, arg3, arg4})
 	stub := fake.CreateSpaceStub
 	fakeReturns := fake.createSpaceReturns
 	fake.recordInvocation("CreateSpace", []interface{}{arg1, arg2, arg3, arg4})
@@ -337,7 +366,15 @@ func (fake *FakeOrganizationClient) CreateSpaceArgsForCall(i int) (context.Conte
 	fake.createSpaceMutex.RLock()
 	defer fake.createSpaceMutex.RUnlock()
 	argsForCall := fake.createSpaceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4
+}
+
+func (fake *FakeOrganizationClient) CreateSpaceArgs() []FakeOrganizationClientCreateSpaceArgs {
+	fake.createSpaceMutex.RLock()
+	defer fake.createSpaceMutex.RUnlock()
+	args := make([]FakeOrganizationClientCreateSpaceArgs, len(fake.createSpaceArgsForCall))
+	copy(args, fake.createSpaceArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) CreateSpaceReturns(result1 error) {
@@ -366,10 +403,7 @@ func (fake *FakeOrganizationClient) CreateSpaceReturnsOnCall(i int, result1 erro
 func (fake *FakeOrganizationClient) DeleteSpace(arg1 context.Context, arg2 string) error {
 	fake.deleteSpaceMutex.Lock()
 	ret, specificReturn := fake.deleteSpaceReturnsOnCall[len(fake.deleteSpaceArgsForCall)]
-	fake.deleteSpaceArgsForCall = append(fake.deleteSpaceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-	}{arg1, arg2})
+	fake.deleteSpaceArgsForCall = append(fake.deleteSpaceArgsForCall, FakeOrganizationClientDeleteSpaceArgs{arg1, arg2})
 	stub := fake.DeleteSpaceStub
 	fakeReturns := fake.deleteSpaceReturns
 	fake.recordInvocation("DeleteSpace", []interface{}{arg1, arg2})
@@ -399,7 +433,15 @@ func (fake *FakeOrganizationClient) DeleteSpaceArgsForCall(i int) (context.Conte
 	fake.deleteSpaceMutex.RLock()
 	defer fake.deleteSpaceMutex.RUnlock()
 	argsForCall := fake.deleteSpaceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeOrganizationClient) DeleteSpaceArgs() []FakeOrganizationClientDeleteSpaceArgs {
+	fake.deleteSpaceMutex.RLock()
+	defer fake.deleteSpaceMutex.RUnlock()
+	args := make([]FakeOrganizationClientDeleteSpaceArgs, len(fake.deleteSpaceArgsForCall))
+	copy(args, fake.deleteSpaceArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) DeleteSpaceReturns(result1 error) {
@@ -428,10 +470,7 @@ func (fake *FakeOrganizationClient) DeleteSpaceReturnsOnCall(i int, result1 erro
 func (fake *FakeOrganizationClient) GetSpace(arg1 context.Context, arg2 string) (*facade.Space, error) {
 	fake.getSpaceMutex.Lock()
 	ret, specificReturn := fake.getSpaceReturnsOnCall[len(fake.getSpaceArgsForCall)]
-	fake.getSpaceArgsForCall = append(fake.getSpaceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-	}{arg1, arg2})
+	fake.getSpaceArgsForCall = append(fake.getSpaceArgsForCall, FakeOrganizationClientGetSpaceArgs{arg1, arg2})
 	stub := fake.GetSpaceStub
 	fakeReturns := fake.getSpaceReturns
 	fake.recordInvocation("GetSpace", []interface{}{arg1, arg2})
@@ -461,7 +500,15 @@ func (fake *FakeOrganizationClient) GetSpaceArgsForCall(i int) (context.Context,
 	fake.getSpaceMutex.RLock()
 	defer fake.getSpaceMutex.RUnlock()
 	argsForCall := fake.getSpaceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2
+	return argsForCall.Arg1, argsForCall.Arg2
+}
+
+func (fake *FakeOrganizationClient) GetSpaceArgs() []FakeOrganizationClientGetSpaceArgs {
+	fake.getSpaceMutex.RLock()
+	defer fake.getSpaceMutex.RUnlock()
+	args := make([]FakeOrganizationClientGetSpaceArgs, len(fake.getSpaceArgsForCall))
+	copy(args, fake.getSpaceArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) GetSpaceReturns(result1 *facade.Space, result2 error) {
@@ -493,12 +540,7 @@ func (fake *FakeOrganizationClient) GetSpaceReturnsOnCall(i int, result1 *facade
 func (fake *FakeOrganizationClient) UpdateSpace(arg1 context.Context, arg2 string, arg3 string, arg4 int64) error {
 	fake.updateSpaceMutex.Lock()
 	ret, specificReturn := fake.updateSpaceReturnsOnCall[len(fake.updateSpaceArgsForCall)]
-	fake.updateSpaceArgsForCall = append(fake.updateSpaceArgsForCall, struct {
-		arg1 context.Context
-		arg2 string
-		arg3 string
-		arg4 int64
-	}{arg1, arg2, arg3, arg4})
+	fake.updateSpaceArgsForCall = append(fake.updateSpaceArgsForCall, FakeOrganizationClientUpdateSpaceArgs{arg1, arg2, arg3, arg4})
 	stub := fake.UpdateSpaceStub
 	fakeReturns := fake.updateSpaceReturns
 	fake.recordInvocation("UpdateSpace", []interface{}{arg1, arg2, arg3, arg4})
@@ -528,7 +570,15 @@ func (fake *FakeOrganizationClient) UpdateSpaceArgsForCall(i int) (context.Conte
 	fake.updateSpaceMutex.RLock()
 	defer fake.updateSpaceMutex.RUnlock()
 	argsForCall := fake.updateSpaceArgsForCall[i]
-	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
+	return argsForCall.Arg1, argsForCall.Arg2, argsForCall.Arg3, argsForCall.Arg4
+}
+
+func (fake *FakeOrganizationClient) UpdateSpaceArgs() []FakeOrganizationClientUpdateSpaceArgs {
+	fake.updateSpaceMutex.RLock()
+	defer fake.updateSpaceMutex.RUnlock()
+	args := make([]FakeOrganizationClientUpdateSpaceArgs, len(fake.updateSpaceArgsForCall))
+	copy(args, fake.updateSpaceArgsForCall)
+	return args
 }
 
 func (fake *FakeOrganizationClient) UpdateSpaceReturns(result1 error) {
@@ -557,20 +607,6 @@ func (fake *FakeOrganizationClient) UpdateSpaceReturnsOnCall(i int, result1 erro
 func (fake *FakeOrganizationClient) Invocations() map[string][][]interface{} {
 	fake.invocationsMutex.RLock()
 	defer fake.invocationsMutex.RUnlock()
-	fake.addAuditorMutex.RLock()
-	defer fake.addAuditorMutex.RUnlock()
-	fake.addDeveloperMutex.RLock()
-	defer fake.addDeveloperMutex.RUnlock()
-	fake.addManagerMutex.RLock()
-	defer fake.addManagerMutex.RUnlock()
-	fake.createSpaceMutex.RLock()
-	defer fake.createSpaceMutex.RUnlock()
-	fake.deleteSpaceMutex.RLock()
-	defer fake.deleteSpaceMutex.RUnlock()
-	fake.getSpaceMutex.RLock()
-	defer fake.getSpaceMutex.RUnlock()
-	fake.updateSpaceMutex.RLock()
-	defer fake.updateSpaceMutex.RUnlock()
 	copiedInvocations := map[string][][]interface{}{}
 	for key, value := range fake.invocations {
 		copiedInvocations[key] = value
@@ -578,9 +614,18 @@ func (fake *FakeOrganizationClient) Invocations() map[string][][]interface{} {
 	return copiedInvocations
 }
 
+func (fake *FakeOrganizationClient) CallOrder() []string {
+	fake.invocationsMutex.RLock()
+	defer fake.invocationsMutex.RUnlock()
+	order := make([]string, len(fake.callOrder))
+	copy(order, fake.callOrder)
+	return order
+}
+
 func (fake *FakeOrganizationClient) recordInvocation(key string, args []interface{}) {
 	fake.invocationsMutex.Lock()
 	defer fake.invocationsMutex.Unlock()
+	fake.callOrder = append(fake.callOrder, key)
 	if fake.invocations == nil {
 		fake.invocations = map[string][][]interface{}{}
 	}
