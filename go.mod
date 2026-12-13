@@ -6,7 +6,7 @@ require (
 	github.com/cloudfoundry-community/go-cfclient/v3 v3.0.0-alpha.5
 	github.com/go-logr/logr v1.4.4
 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0
-	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
 	github.com/pkg/errors v0.9.1
 	github.com/prometheus/client_golang v1.25.0
