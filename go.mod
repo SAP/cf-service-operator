@@ -3,18 +3,18 @@ module github.com/sap/cf-service-operator
 go 1.27.5
 
 require (
-	github.com/cloudfoundry-community/go-cfclient/v3 v3.0.0-alpha.5
+	github.com/cloudfoundry-community/go-cfclient/v3 v3.1.0
 	github.com/go-logr/logr v1.4.4
 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0
-	github.com/onsi/ginkgo/v2 v2.38.0
-	github.com/onsi/gomega v1.45.0
+	github.com/onsi/ginkgo/v2 v2.40.3
+	github.com/onsi/gomega v1.47.5
 	github.com/pkg/errors v0.9.1
 	github.com/prometheus/client_golang v1.25.0
-	k8s.io/api v0.37.1
-	k8s.io/apiextensions-apiserver v0.37.1
-	k8s.io/apimachinery v0.37.1
-	k8s.io/client-go v0.37.1
-	k8s.io/code-generator v0.37.1
+	k8s.io/api v0.38.0
+	k8s.io/apiextensions-apiserver v0.38.0
+	k8s.io/apimachinery v0.38.0
+	k8s.io/client-go v0.38.0
+	k8s.io/code-generator v0.38.0
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/controller-runtime/tools/setup-envtest v0.25.3
 	sigs.k8s.io/controller-tools v0.23.0
